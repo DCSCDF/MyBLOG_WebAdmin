@@ -141,6 +141,31 @@
 					<a-form-item class="!my-4">
 						<div class="lg:flex items-start text-gray-500">
 							<div class="mb-1 py-1 lg:mb-0 lg:mx-4 w-26">
+								前台文章地址
+							</div>
+							<div class="w-full">
+								<a-input-group class="max-w-md !px-0 !flex" compact>
+									<a-input v-model:value="form.goarticleUrl"
+										disabled
+										placeholder="如：https://myblog.com/article/"/>
+									<a-button class="!text-gray-600"
+										@click="openEditDrawer('goarticleUrl')">
+										<SettingOutlined/>
+										修改
+									</a-button>
+								</a-input-group>
+								<div
+									class="text-xs text-gray-400 mt-1"
+									style="border-inline-end-width: 0 !important;">
+									可以跳转到对应的文档页面，必须正确填写。会自动在路由后面拼接ID
+								</div>
+							</div>
+						</div>
+					</a-form-item>
+
+					<a-form-item class="!my-4">
+						<div class="lg:flex items-start text-gray-500">
+							<div class="mb-1 py-1 lg:mb-0 lg:mx-4 w-26">
 								默认角色
 							</div>
 							<div class="w-full">
@@ -252,7 +277,7 @@ const {drawerWidth} = useDrawerWidth();
 const roleStore = useRoleStore();
 
 /** 系统配置 key 与表单字段映射 */
-const BASIC_KEYS = ['site.name', 'site.domain', 'site.description', 'site.icp', 'user_register_default_role', 'site.redirect_url', 'comment-show-email-enabled'];
+const BASIC_KEYS = ['site.name', 'site.domain', 'site.description', 'site.icp', 'user_register_default_role', 'site.redirect_url', 'site.goarticle_url', 'comment-show-email-enabled'];
 const FIELD_TO_KEY = {
 	siteName: 'site.name',
 	domain: 'site.domain',
@@ -260,6 +285,7 @@ const FIELD_TO_KEY = {
 	icp: 'site.icp',
 	defaultRole: 'user_register_default_role',
 	redirectUrl: 'site.redirect_url',
+	goarticleUrl: 'site.goarticle_url',
 	commentShowEmailEnabled: 'comment-show-email-enabled'
 };
 const KEY_TO_FIELD = {
@@ -269,6 +295,7 @@ const KEY_TO_FIELD = {
 	'site.icp': 'icp',
 	'user_register_default_role': 'defaultRole',
 	'site.redirect_url': 'redirectUrl',
+	'site.goarticle_url': 'goarticleUrl',
 	'comment-show-email-enabled': 'commentShowEmailEnabled'
 };
 
@@ -280,6 +307,7 @@ const form = reactive({
 	defaultRole: '',
 	defaultRoleName: '',
 	redirectUrl: '',
+	goarticleUrl: '',
 	commentShowEmailEnabled: false
 });
 
@@ -301,7 +329,8 @@ const editDrawerTitle = computed(() => {
                 description: '修改网站描述',
                 icp: '修改备案号',
                 defaultRole: '修改默认用户角色',
-                redirectUrl: '修改前端页面地址'
+                redirectUrl: '修改前端页面地址',
+                goarticleUrl: '修改前台文章地址'
         };
         return editingField.value ? labels[editingField.value] : '修改配置';
 });
@@ -313,7 +342,8 @@ const editDrawerLabel = computed(() => {
                 description: '网站描述',
                 icp: '备案号',
                 defaultRole: '默认用户角色',
-                redirectUrl: '前端页面地址'
+                redirectUrl: '前端页面地址',
+                goarticleUrl: '前台文章地址'
         };
         return editingField.value ? labels[editingField.value] : '';
 });
@@ -325,7 +355,8 @@ const editDrawerPlaceholder = computed(() => {
                 description: '请输入网站描述',
                 icp: '请输入备案号',
                 defaultRole: '请选择默认用户角色',
-                redirectUrl: '请输入前端页面地址，如：https://myblog.com'
+                redirectUrl: '请输入前端页面地址，如：https://myblog.com',
+                goarticleUrl: '请输入前台文章地址，如：https://myblog.com/article/'
         };
         return editingField.value ? placeholders[editingField.value] : '';
 });
@@ -337,7 +368,8 @@ const editFieldMaxLength = computed(() => {
                 description: 500,
                 icp: 100,
                 defaultRole: 100,
-                redirectUrl: 500
+                redirectUrl: 500,
+                goarticleUrl: 500
         };
         return lengths[editingField.value] || 100;
 });
@@ -349,7 +381,8 @@ const editRules = computed(() => {
                 description: 500,
                 icp: 100,
                 defaultRole: 100,
-                redirectUrl: 500
+                redirectUrl: 500,
+                goarticleUrl: 500
         };
 
         const maxLength = fieldMaxLengths[editingField.value] || 100;

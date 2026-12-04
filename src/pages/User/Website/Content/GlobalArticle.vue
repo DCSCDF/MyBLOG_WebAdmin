@@ -106,7 +106,8 @@
                                                         </template>
                                                 </a-avatar>
                                                 <div class="flex flex-col">
-                                                        <a class="font-medium hover:text-blue-500">
+                                                        <a class="font-medium hover:text-blue-500 cursor-pointer"
+                                                           @click="openArticle(record.id)">
                                                                 {{ record.title }}
                                                         </a>
                                                         <span v-if="record.summary"
@@ -214,8 +215,10 @@ import {message, Modal} from 'ant-design-vue';
 import {DownOutlined, FileTextOutlined, SearchOutlined} from '@ant-design/icons-vue';
 import {useGlobalArticleStore} from '../../../../stores/globalArticle.js';
 import {getSmallImageUrl} from '../../../../utils/imageUrl.js';
+import {useArticleLink} from '../../../../utils/useArticleLink.js';
 
 const articleStore = useGlobalArticleStore();
+const {openArticle} = useArticleLink();
 
 // LG断点检测（1024px）
 const isBelowLg = ref(window.innerWidth < 1024);

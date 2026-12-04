@@ -70,7 +70,8 @@
                     @change="onTableChange">
                         <template #bodyCell="{ column, record }">
                                 <template v-if="column.key === 'blogTitle'">
-                                        <a class="font-medium hover:text-blue-500">
+                                        <a class="font-medium hover:text-blue-500 cursor-pointer"
+                                           @click="openArticle(record.blogId)">
                                                 {{ record.blogTitle || '-' }}
                                         </a>
                                 </template>
@@ -201,8 +202,10 @@ import {message, Modal} from 'ant-design-vue';
 import {DownOutlined, SearchOutlined, UserOutlined} from '@ant-design/icons-vue';
 import {useGlobalCommentStore} from '../../../../stores/globalComment.js';
 import {getSmallImageUrl} from '../../../../utils/imageUrl.js';
+import {useArticleLink} from '../../../../utils/useArticleLink.js';
 
 const commentStore = useGlobalCommentStore();
+const {openArticle} = useArticleLink();
 
 // LG断点检测（1024px）
 const isBelowLg = ref(window.innerWidth < 1024);

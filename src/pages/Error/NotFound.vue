@@ -1,5 +1,5 @@
 <template>
-	<div class="error-page">
+	<div class="flex justify-center items-center min-h-screen bg-white">
 		<a-result
 			status="404"
 			title="404"
@@ -23,13 +23,3 @@ const goHome = () => {
 	router.push('/user/dashboard');
 };
 </script>
-
-<style scoped>
-.error-page {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	min-height: 100vh;
-	background: #f0f2f5;
-}
-</style>

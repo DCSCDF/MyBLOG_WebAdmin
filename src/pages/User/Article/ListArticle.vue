@@ -83,8 +83,8 @@
                                                         </template>
                                                 </a-avatar>
                                                 <div class="flex flex-col">
-                                                        <a class="font-medium hover:text-blue-500"
-                                                           @click="openEdit(record)">
+                                                        <a class="font-medium hover:text-blue-500 cursor-pointer"
+                                                           @click="openArticle(record.id)">
                                                                 {{ record.title }}
                                                         </a>
                                                         <span v-if="record.summary"
@@ -260,6 +260,7 @@ import {useBlogStore} from '../../../stores/blog.js';
 import {useCategoryStore} from '../../../stores/category.js';
 import {ossApi} from '../../../api/system/ossApi.js';
 import {getSmallImageUrl} from '../../../utils/imageUrl.js';
+import {useArticleLink} from '../../../utils/useArticleLink.js';
 import {VITE_API_BASE_URL} from '../../../config/runtimeEnv.js';
 
 // 获取后端基础地址
@@ -268,6 +269,7 @@ const API_BASE_URL = VITE_API_BASE_URL() || '';
 const router = useRouter();
 const blogStore = useBlogStore();
 const categoryStore = useCategoryStore();
+const {openArticle} = useArticleLink();
 
 // LG断点检测（1024px）
 const isBelowLg = ref(window.innerWidth < 1024);
